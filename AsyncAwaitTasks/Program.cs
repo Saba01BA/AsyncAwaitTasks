@@ -1,4 +1,6 @@
-﻿namespace AsyncAwaitTasks
+﻿using System.Diagnostics;
+
+namespace AsyncAwaitTasks
 {
     internal class Program
     {
@@ -11,16 +13,55 @@
             Console.WriteLine("Main Method finishes running.");
 */
 
-            /* Task 2 */
+            /* Task 2 
 
             Console.WriteLine("Main Program is running");
             Console.WriteLine("Wait a sec...");
             Console.WriteLine(await GetNumberAsync());
-            
+            */
+
+            /* Task 3
+            var stopwatch = Stopwatch.StartNew();
+            await DownloadData(1);
+            await DownloadData(2);
+            stopwatch.Stop();
+            Console.WriteLine($"\nExecution time WITHOUT =Task.WhenAll= needed: {stopwatch.ElapsedMilliseconds} ms");
+            Console.WriteLine("\n\n\n");
+            var stopwatch1 = Stopwatch.StartNew();
+            await Task.WhenAll(DownloadData(3), DownloadData(4));
+            stopwatch1.Stop();
+            Console.WriteLine($"\nExecution time WITH =Task.WhenAll= needed: {stopwatch1.ElapsedMilliseconds} ms");
+            */
+
+            /* ==================================
+            var tasks = new List<Task>();
+            foreach (var id in ids)
+            {
+                tasks.Add(DownloadData(id));
+            }
+            await Task.WhenAll(tasks);
+            =====================================
+            */
 
 
         }
-        static async Task SayHelloAsync()
+
+        static async Task DownloadData(int order) //3
+        {
+            Console.WriteLine($"Started Downloading Data{order}");
+            await Task.Delay(1000);
+            Console.WriteLine($"Finished Downloading Data{order}");
+
+        }
+
+
+        static async Task<int> GetNumberAsync() //2
+        {
+            await Task.Delay(1000);
+            int num = 42;
+            return num;
+        }
+        static async Task SayHelloAsync()//1
         {
             Console.WriteLine("SayHelloAsync Method started running...");
             await Task.Delay(2000); 
@@ -28,11 +69,6 @@
             Console.WriteLine("SayHelloAsync Method finishes running");
         }
 
-        static async Task<int> GetNumberAsync()
-        {
-            await Task.Delay(1000);
-            int num = 42;
-            return num;
-        }
+       
     }
 }
