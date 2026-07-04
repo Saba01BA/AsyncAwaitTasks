@@ -33,18 +33,45 @@ namespace AsyncAwaitTasks
             Console.WriteLine($"\nExecution time WITH =Task.WhenAll= needed: {stopwatch1.ElapsedMilliseconds} ms");
             */
 
-            /* ==================================
+           
+
+            int[] ids = new int[] { -1, 2, 3 };
             var tasks = new List<Task>();
             foreach (var id in ids)
             {
-                tasks.Add(DownloadData(id));
+                try
+                {
+                    string user = await FetchUserFromDbAsync(id);
+                    Console.WriteLine(user);
+                }
+                catch (ArgumentException x)
+                {
+                    Console.WriteLine($"User {id}, not Found: {x.Message}");
+                }
             }
-            await Task.WhenAll(tasks);
-            =====================================
-            */
+
+            //========================================================================
+            // TODO: try SafeFetchUserAsync wrapper for concurrent + resilient version
+            //========================================================================
+
+
 
 
         }
+
+        static async Task<string?> FetchUserFromDbAsync(int id)
+        {
+            if (id <= 0)
+            {
+                throw new ArgumentException();
+            }
+           
+                string user = $"User {id}";
+            await Task.Delay(1500);
+                return user;
+           
+        }
+
 
         static async Task DownloadData(int order) //3
         {
